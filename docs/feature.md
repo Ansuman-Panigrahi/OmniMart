@@ -10,10 +10,15 @@ OmniMart is a multi-vendor e-commerce marketplace built as a hands-on Java 21, S
 
 ## 0. Project conventions and architecture decisions
 
-### Applications
-- [ ] Customer application — shopping, checkout, orders and account management.
-- [ ] Seller application — store, catalogue, inventory, discounts, orders and earnings.
-- [ ] Admin application — platform operations, moderation, support and financial oversight.
+### Architecture Overview
+- [ ] Single Angular application (`frontend/`) with lazy-loaded portals:
+  - Customer portal (`/`) — shopping, checkout, orders and account management.
+  - Seller portal (`/seller`) — store, catalogue, inventory, discounts, orders and earnings.
+  - Admin portal (`/admin`) — platform operations, moderation, support and financial oversight.
+- [ ] Three peer Spring Boot microservices (`backend/`):
+  - `auth-service` — authentication (JWT, refresh tokens, Google OAuth 2.0), RBAC/permissions, users, customer addresses, seller onboarding/stores, audit logs, and email notifications.
+  - `product-service` — categories, products, variants, seller discounts, inventory & stock reservations, search (Elasticsearch dev / MySQL FULLTEXT prod), reviews, and media BLOB storage (isolated `media` module and `media_files` table).
+  - `order-service` — cart, wishlist, checkout, orders, Razorpay payments & webhooks, commission/seller ledger, minimal returns & refunds, and delivery tracking (polling/SSE).
 
 ### Agreed technology stack
 
@@ -31,7 +36,7 @@ OmniMart is a multi-vendor e-commerce marketplace built as a hands-on Java 21, S
 | Authentication | JWT, OAuth 2.0, Spring Security |
 | Authorization | Role-based and permission-based access control |
 | Search | Elasticsearch in development; MySQL FULLTEXT in production, behind a common search interface |
-| File storage | MySQL BLOB, owned and exposed through a dedicated Media Service |
+| File storage | MySQL BLOB inside `product-service` (isolated `media` module and `media_files` table; extractable to a standalone Media Service later if needed) |
 | Payments | Razorpay test mode initially |
 | Maps | Leaflet + OpenStreetMap-based services; own delivery and tracking business logic |
 | API documentation | Springdoc OpenAPI / Swagger UI |
@@ -63,7 +68,7 @@ OmniMart is a multi-vendor e-commerce marketplace built as a hands-on Java 21, S
 - [ ] Create the OmniMart repository structure and document how to run each application/service.
 - [ ] Establish branch, commit and pull-request conventions.
 - [ ] Configure Java 21 and Maven for backend services.
-- [ ] Configure Angular workspaces for Customer, Seller and Admin applications.
+- [ ] Configure the single Angular workspace (`frontend/`) with lazy-loaded Customer, Seller and Admin route modules.
 - [ ] Configure formatting, linting and consistent code conventions.
 - [ ] Create a shared API error-response format and validation-error format.
 - [ ] Configure environment-specific application properties.
@@ -342,8 +347,8 @@ OmniMart is a multi-vendor e-commerce marketplace built as a hands-on Java 21, S
 
 # Phase 9 — Media and file management
 
-## 9.1 Dedicated Media Service with MySQL BLOB storage
-- [ ] Create a Media Service that owns media metadata and file bytes in its own MySQL database/schema.
+## 9.1 Media module inside `product-service` with MySQL BLOB storage
+- [ ] Build media handling in an isolated package (`com.omnimart.product.media`) with its own `media_files` table (never store BLOB columns directly on the `products` table). Keep it decoupled so it can be extracted into a standalone Media Service later if needed.
 - [ ] Store file bytes using an appropriate BLOB type; choose `MEDIUMBLOB` or `LONGBLOB` based on enforced upload limits.
 - [ ] Store metadata such as media ID, original filename, content type, size, owner, visibility and creation time.
 - [ ] Implement upload, download and delete APIs.
@@ -626,7 +631,7 @@ The phases above describe scope, not a requirement to finish every item in numer
 5. [ ] Address management, checkout, orders and Razorpay test integration.
 6. [ ] Seller order management, commission calculation and admin operations.
 7. [ ] Email notifications, reviews, support tickets and the minimal return/refund workflow.
-8. [ ] Media Service with MySQL BLOB storage.
+8. [ ] Media module (`media_files` BLOB storage) inside `product-service`.
 9. [ ] Kafka events, Redis caching, Resilience4j and outbox reliability.
 10. [ ] Delivery tracking with polling/SSE and map integration.
 11. [ ] Spring Batch CSV import exercise, backend tests, API documentation, Actuator and metrics.

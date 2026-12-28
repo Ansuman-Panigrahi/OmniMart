@@ -2,15 +2,19 @@
 
 **OmniMart** is a modern, multi-vendor e-commerce marketplace designed to bring customers, sellers, and platform administrators together in a unified shopping ecosystem.
 
-The platform consists of three independent applications — Customer, Seller, and Admin — supported by a Java Spring Boot microservices backend.
+The platform consists of a single Angular application with lazy-loaded **Customer**, **Seller**, and **Admin** portals, supported by three peer Java Spring Boot microservices:
+
+- **`auth-service`:** Authentication (JWT, refresh tokens, Google OAuth 2.0), RBAC/permissions, user accounts, customer addresses, seller onboarding/stores, audit logs, and email notifications.
+- **`product-service`:** Categories, products, variants, seller discounts, inventory & stock reservations, search (Elasticsearch in dev / MySQL FULLTEXT in prod), reviews, and media BLOB storage (isolated `media` module and `media_files` table).
+- **`order-service`:** Cart, wishlist, checkout, orders, Razorpay payments & webhooks, commission/seller ledger, minimal returns & refunds, and delivery tracking (polling/SSE).
 
 The project aims to demonstrate enterprise-level full-stack development practices, distributed system design, DevOps automation, cloud deployment, and practical AI/LLM integration.
 
-## Applications
+## Portal Areas (Single Angular App, Lazy-Loaded Routes)
 
-- **Customer Application:** Online shopping experience for browsing products, managing carts and wishlists, placing orders, making payments, and tracking deliveries.
-- **Seller Application:** Seller portal for managing stores, products, inventory, orders, sales, and payouts.
-- **Admin Application:** Centralized platform management for analytics, customers, sellers, product moderation, orders, payments, refunds, customer support, and business operations.
+- **Customer Portal (`/`):** Online shopping experience for browsing products, managing carts and wishlists, placing orders, making payments, and tracking deliveries.
+- **Seller Portal (`/seller`):** Seller portal for managing stores, products, inventory, orders, sales, and payouts.
+- **Admin Portal (`/admin`):** Centralized platform management for analytics, customers, sellers, product moderation, orders, payments, refunds, customer support, and business operations.
 
 ## Technology Stack
 
@@ -23,7 +27,7 @@ The project aims to demonstrate enterprise-level full-stack development practice
 | Search | Elasticsearch (development), MySQL FULLTEXT (production) behind a shared interface |
 | Caching | Redis |
 | Messaging | Apache Kafka |
-| File Storage | MySQL BLOB via dedicated Media Service |
+| File Storage | MySQL BLOB inside `product-service` (isolated `media` module and `media_files` table) |
 | Authentication | JWT, OAuth 2.0, RBAC |
 | API Documentation | Springdoc OpenAPI / Swagger UI |
 | Payment Integration | Razorpay (test mode initially) |
