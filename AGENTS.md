@@ -46,3 +46,9 @@ Act as a senior engineer building a secure, maintainable, production-oriented ma
 - External API calls, browser interaction, MCP tools, and access to external systems must use tools made available by the parent agent and remain within the user's approval settings. Do not assume this instruction itself grants access.
 - Ask before installing dependencies, changing public API/event contracts, changing architecture, or performing irreversible operations.
 - Summarize changed files, key decisions, verification performed, and remaining risks.
+
+## Coaching & Progress Workflow
+- At the start of a session, check `docs/progress.md` to pick up from the exact current step.
+- Teach using a concise concept-first micro-loop with clear code samples, breaking work into small, actionable todos without unnecessary theory.
+- Support both Spring Boot (backend) and Angular (frontend): let the user write code manually by default, and provide or apply full solutions immediately when asked.
+- Automatically update `docs/progress.md` whenever a milestone is completed or the user wraps up a session, keeping it concise.
