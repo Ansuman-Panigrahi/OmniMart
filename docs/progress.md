@@ -14,21 +14,15 @@
 ---
 
 ## Current Progress (`auth-service`)
-- [x] `V1__init_auth_schema.sql` — `roles`, `users` tables + seeded roles (`USER`, `ADMIN`, `SELLER`).
-- [x] `AuthProvider` (`LOCAL`, `GOOGLE`) & `UserRoles` enums.
-- [x] `Role` & `User` JPA entities (`@ManyToOne` role, `@CreationTimestamp`/`@UpdateTimestamp`).
-- [x] `RoleRepository` & `UserRepository`.
-- [x] `CustomUserDetailsService` (implements `UserDetailsService`, compiles cleanly).
+- [x] **Slice 1 (Done):** `V1__init_auth_schema.sql`, `AuthProvider`/`UserRoles` enums, `Role`/`User` entities, `RoleRepository`/`UserRepository`, `CustomUserDetailsService`, `SecurityConfig`.
+- [x] **Slice 2 (In Progress):** `jjwt` (`0.12.6`) in `pom.xml`, `app.jwt.*` in `application.properties`, `JwtService`, `JwtAuthenticationFilter`, wired into `SecurityConfig`.
 
 ---
 
 ## Next Up (In Order)
-1. **Finish Slice 1 (`SecurityConfig`):**
-   - Create `SecurityConfig.java` (`SecurityFilterChain` stateless + CSRF disabled + CORS for `localhost:4200`, `BCryptPasswordEncoder`, `AuthenticationManager`).
-   - Run `auth-service` against MySQL to verify Flyway + `ddl-auto=validate`.
-2. **Slice 2 (JWT + Auth Endpoints):**
-   - Learn: JWT structure/signing, `OncePerRequestFilter`, `SecurityContextHolder`, refresh/logout trade-offs.
-   - Implement: `JwtService`, `JwtAuthenticationFilter`, `/api/v1/auth/register`, `/login`, `/refresh`, `/logout`, `@PreAuthorize` test.
+1. **Finish Slice 2 (Auth Endpoints & Refresh Token):**
+   - Create DTOs (`RegisterRequest`, `LoginRequest`, `AuthResponse`), `AuthService`, `AuthController` (`/api/v1/auth/register`, `/login`, `/refresh`, `/logout`), and `@PreAuthorize` test.
+   - Run `auth-service` against MySQL (`omnimart_auth`) and test with Postman/Swagger.
 3. **Slice 3 (Google OAuth2 / OIDC):**
    - Learn: Authorization Code Flow, PKCE, OIDC ID token vs access token, JWKS.
    - Implement: Google Cloud Console client, `spring-boot-starter-oauth2-client`, `OAuth2AuthenticationSuccessHandler` (find/create local user, assign local role, issue OmniMart JWT).
