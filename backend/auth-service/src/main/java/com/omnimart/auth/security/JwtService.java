@@ -4,6 +4,7 @@ import com.omnimart.auth.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,9 @@ import java.util.Date;
 public class JwtService {
 
     private final SecretKey signingKey;
+    @Getter
     private final long accessTokenExpirationMs;
+
 
     public JwtService(
             @Value("${app.jwt.secret}") String secret,

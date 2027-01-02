@@ -15,13 +15,14 @@
 
 ## Current Progress (`auth-service`)
 - [x] **Slice 1 (Done):** `V1__init_auth_schema.sql`, `AuthProvider`/`UserRoles` enums, `Role`/`User` entities, `RoleRepository`/`UserRepository`, `CustomUserDetailsService`, `SecurityConfig`.
-- [x] **Slice 2 (In Progress):** `jjwt` (`0.12.6`) in `pom.xml`, `app.jwt.*` in `application.properties`, `JwtService`, `JwtAuthenticationFilter`, wired into `SecurityConfig`.
+- [x] **Slice 2 (In Progress):** `jjwt` (`0.12.6`) in `pom.xml`, `app.jwt.*` in `application.properties`, `JwtService` (with `getAccessTokenExpirationMs()`), `JwtAuthenticationFilter` wired into `SecurityConfig`, DTOs (`RegisterRequest`, `LoginRequest`, `AuthResponse`), and `AuthService.register(...)`.
 
 ---
 
 ## Next Up (In Order)
 1. **Finish Slice 2 (Auth Endpoints & Refresh Token):**
-   - Create DTOs (`RegisterRequest`, `LoginRequest`, `AuthResponse`), `AuthService`, `AuthController` (`/api/v1/auth/register`, `/login`, `/refresh`, `/logout`), and `@PreAuthorize` test.
+   - Implement `AuthService.login(...)` + `GlobalExceptionHandler` (`@RestControllerAdvice`).
+   - Create `AuthController` (`/api/v1/auth/register`, `/login`, `/refresh`, `/logout`) with `HttpOnly` refresh token cookie, and `@PreAuthorize` test.
    - Run `auth-service` against MySQL (`omnimart_auth`) and test with Postman/Swagger.
 3. **Slice 3 (Google OAuth2 / OIDC):**
    - Learn: Authorization Code Flow, PKCE, OIDC ID token vs access token, JWKS.
